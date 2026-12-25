@@ -6,6 +6,14 @@
 <title>2026년 귀속 신용카드·체크카드 소득공제 황금비율 계산기</title>
 <meta name="description" content="2026년 귀속 신용카드·체크카드·현금영수증·전통시장·대중교통·문화비 소득공제를 3초 만에 계산해 보세요. 총급여 25% 문턱 진행률, 예상 소득공제액, 황금비율 소비 전략, 과세표준 구간별 예상 절세액까지 한 번에 확인할 수 있습니다.">
 <meta name="theme-color" content="#1d3557">
+<link rel="canonical" href="https://mpu00115-lgtm.github.io/card-deduction-2026/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활정보 노트 계산기 모음">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2026년 귀속 신용카드·체크카드 소득공제 황금비율 계산기">
+<meta property="og:description" content="2026년 귀속 신용카드·체크카드·현금영수증·전통시장·대중교통·문화비 소득공제를 3초 만에 계산해 보세요. 총급여 25% 문턱 진행률, 예상 소득공제액, 황금비율 소비 전략, 과세표준 구간별 예상 절세액까지 한 번에 확인할 수 있습니다.">
+<meta property="og:url" content="https://mpu00115-lgtm.github.io/card-deduction-2026/">
+<meta name="twitter:card" content="summary">
 <style>
   :root {
     color-scheme: light dark;
@@ -396,9 +404,137 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
   }
+
+  /* ===== 생활정보 노트 공통 내비 · 해설 · 함께 쓰면 좋은 계산기 · 신뢰 푸터 ===== */
+  .skip { position: absolute; left: -9999px; top: 0; z-index: 100; background: var(--card); color: var(--heading); padding: 10px 14px; border-radius: 0 0 10px 0; font-weight: 700; }
+  .skip:focus { left: 0; }
+  .lnav { position: sticky; top: 0; z-index: 40; background: var(--bg); background: color-mix(in srgb, var(--bg) 88%, transparent); border-bottom: 1px solid var(--line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .lnav-inner { max-width: 1120px; margin: 0 auto; padding: 7px 16px; display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; }
+  .lnav-brand { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; color: var(--heading); font-weight: 800; font-size: 14.5px; letter-spacing: -0.02em; padding: 5px 2px; white-space: nowrap; }
+  .lnav-logo { display: inline-flex; width: 27px; height: 27px; border-radius: 8px; background: var(--accent-bg); color: #ffffff; align-items: center; justify-content: center; font-size: 14px; }
+  .lnav-links { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; margin-left: auto; }
+  .lnav-links a { display: inline-flex; align-items: center; min-height: 38px; padding: 0 11px; border-radius: 10px; color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .lnav-links a:hover { color: var(--heading); background: var(--card-2); }
+  .lnav-links a[aria-current="page"] { background: var(--accent-bg); color: #ffffff; }
+  .lnav-links a.nav-out { color: var(--accent-text); }
+  @media (max-width: 900px) {
+    .lnav-inner { padding: 5px 12px; }
+    .lnav-links { margin-left: 0; width: 100%; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; }
+    .lnav-links::-webkit-scrollbar { display: none; }
+    .lnav-links a { flex: none; }
+  }
+  @media (min-width: 960px) {
+    .form-card { top: 68px; max-height: calc(100vh - 84px); }
+  }
+  #result, .result-card, .reference-card { scroll-margin-top: 68px; }
+
+  .ln-article { margin-top: 18px; }
+  .ln-article h2 { font-size: clamp(19px, 3vw, 23px); margin: 0 0 8px; color: var(--heading); letter-spacing: -0.02em; }
+  .ln-article h3 { font-size: 16.5px; margin: 26px 0 8px; color: var(--heading); letter-spacing: -0.02em; }
+  .ln-article p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.75; }
+  .ln-article ul, .ln-article ol { margin: 0 0 12px; padding-left: 20px; font-size: 14.5px; line-height: 1.75; }
+  .ln-article li { margin-bottom: 6px; }
+  .ln-article .article-lede { color: var(--muted); }
+  .ln-article .table-scroll { margin: 0 0 12px; }
+  .example { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: var(--card-2); margin: 0 0 12px; }
+  .example-title { margin: 0 0 4px; font-size: 14.5px; font-weight: 800; color: var(--heading); }
+  .example p { margin: 0 0 6px; font-size: 13.5px; line-height: 1.7; }
+  .example p:last-child { margin-bottom: 0; }
+  .example .ex-label { display: inline-block; min-width: 62px; color: var(--muted); font-weight: 700; }
+  .example .ex-result { color: var(--accent-text); font-weight: 800; }
+  .faq { margin-top: 8px; }
+  .faq details { border: 1px solid var(--line); border-radius: 12px; background: var(--card-2); }
+  .faq details + details { margin-top: 8px; }
+  .faq summary { cursor: pointer; padding: 13px 14px; font-weight: 800; font-size: 14px; color: var(--heading); list-style: none; display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; font-weight: 800; color: var(--accent-text); font-size: 18px; line-height: 1.1; flex: none; }
+  .faq details[open] summary::after { content: "−"; }
+  .faq details p { margin: 0; padding: 0 14px 14px; font-size: 13.5px; color: var(--text); line-height: 1.7; }
+
+  .ln-related { margin-top: 26px; }
+  .ln-related-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .ln-related-head h2 { margin: 0; font-size: clamp(18px, 2.6vw, 21px); color: var(--heading); letter-spacing: -0.02em; }
+  .ln-related-head a { font-size: 13px; font-weight: 700; }
+  .ln-related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 820px) { .ln-related-grid { grid-template-columns: 1fr; } }
+  .ln-tool-card { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; box-shadow: var(--shadow); min-width: 0; }
+  .ln-ico { display: inline-flex; width: 40px; height: 40px; border-radius: 12px; align-items: center; justify-content: center; background: var(--teal-soft); color: var(--accent-text); margin-bottom: 10px; }
+  .ln-ico svg { width: 22px; height: 22px; }
+  .ln-tool-card h3 { margin: 0 0 5px; font-size: 15.5px; color: var(--heading); letter-spacing: -0.02em; line-height: 1.4; }
+  .ln-tool-card p { margin: 0 0 8px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .ln-tool-card .ln-target { font-size: 12.5px; color: var(--text); }
+  .ln-tool-card .ln-target b { color: var(--accent-text); }
+  .ln-tool-links { margin-top: auto; padding-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12.5px; font-weight: 700; }
+  .ln-tool-links a { text-decoration: none; }
+  .ln-tool-links a:hover { text-decoration: underline; }
+
+  .ln-trust { margin: 14px auto 0; max-width: 720px; text-align: left; padding: 14px 16px; border-radius: 14px; background: var(--card-2); border: 1px solid var(--line); font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+  .ln-trust p { margin: 0 0 6px; }
+  .ln-trust p:last-child { margin-bottom: 0; }
+  .ln-trust strong { color: var(--text); }
+  .ln-ops { display: flex; flex-wrap: wrap; gap: 6px 10px; }
+  .ln-ops a { color: var(--heading); font-weight: 700; }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "2026년 귀속 신용카드·체크카드 소득공제 황금비율 계산기",
+      "url": "https://mpu00115-lgtm.github.io/card-deduction-2026/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko",
+      "description": "2026년 귀속 신용카드·체크카드·현금영수증·전통시장·대중교통·문화비 소득공제를 계산하는 무료 웹 도구",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "isPartOf": { "@type": "WebSite", "name": "생활정보 노트 계산기 모음", "url": "https://mpu00115-lgtm.github.io/tools/" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "총급여 25%를 이미 신용카드로 다 채웠는데, 남은 연말 소비는 무엇으로 하는 게 유리한가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "체크카드나 현금영수증(30%)이 신용카드(15%)보다 공제율이 두 배입니다. 대중교통·전통시장은 신용카드로 결제해도 40%가 적용되므로 결제 수단보다 사용처를 챙기는 것이 중요합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "배우자 카드 사용분을 합산하면 자녀 수별 한도도 함께 올라가나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 사용액 합산과 한도는 별개입니다. 배우자·직계존비속 사용분은 소득 요건을 충족하면 합산할 수 있지만, 자녀 수에 따른 기본 한도 상향은 기본공제 대상 자녀 수를 기준으로 정해집니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "헬스장·수영장 결제 금액은 전액 문화체육 30% 공제되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "시설이용료만 대상입니다. 강습비·회원권 등 시설 이용과 직접 관련 없는 비용은 제외되고, 시설이용료와 그 밖의 비용이 구분되지 않으면 전체 금액의 50%를 시설이용료로 계산합니다. 또 문화체육 30%는 총급여 7천만 원 이하 근로자에게만 적용됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "카드 사용액이 총급여의 25%를 넘지 못하면 소득공제가 전혀 없나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 총급여의 25%(최저사용금액)를 넘는 부분부터만 공제됩니다. 문턱을 넘지 못하면 예상 소득공제액은 0원이고, 화면의 ‘25% 문턱 달성’ 진행률과 ‘결제 수단별 추가 소비 효과’로 남은 금액을 확인할 수 있습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="lnav" aria-label="생활정보 노트 계산기 모음">
+  <div class="lnav-inner">
+    <a class="lnav-brand" href="/tools/"><span class="lnav-logo" aria-hidden="true">🧮</span><span>생활정보 노트 계산기 모음</span></a>
+    <nav class="lnav-links" aria-label="계산기 메뉴">
+      <a href="/tools/">전체 허브</a>
+      <a href="/card-deduction-2026/" aria-current="page">카드 소득공제</a>
+      <a href="/tools/year-end-tax/">연말정산 절세</a>
+      <a href="/tools/youth-support/">청년 지원 체크</a>
+      <a href="/tools/energy-cashback/">에너지 캐시백</a>
+      <a class="nav-out" href="https://lolll.tistory.com/" target="_blank" rel="noopener noreferrer">블로그 ↗</a>
+    </nav>
+  </div>
+</header>
 <div class="wrap">
 
   <header class="hero">
@@ -613,6 +749,115 @@
     </div>
   </section>
 
+  <!-- ================= 계산 원리·예시·FAQ 해설 ================= -->
+  <article class="card ln-article" id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">계산 원리와 기준표 해설</h2>
+    <p class="article-lede">이 계산기는 2026년 12월 25일 기준 국세청 보도자료(2026.12.16)·연말정산 종합안내와 조세특례제한법 제126조의2(2026.9.18 시행), 생활정보 노트 <a href="https://lolll.tistory.com/82" target="_blank" rel="noopener noreferrer">/82 원고</a>의 수치를 그대로 사용합니다. 위 ‘2026년 귀속 공제율·한도 한눈에 보기’ 표와 함께 아래 원리를 보면 내 입력값이 어떻게 계산됐는지 이해할 수 있어요.</p>
+
+    <h3>1) 공제율·한도 해설</h3>
+    <p>2026년 귀속 신용카드 등 소득공제는 <strong>연간 사용액이 총급여의 25%를 넘는 부분</strong>부터 계산합니다. 공제율은 신용카드 15%, 체크카드·현금영수증·직불·선불카드 30%, 문화체육 30%(총급여 7천만 원 이하만), 전통시장 40%, 대중교통 40%예요. 기본 한도는 자녀 수에 따라 총급여 7천만 원 이하 기준 300만 원(자녀 없음) → 350만 원(자녀 1명) → 400만 원(자녀 2명 이상)이고, 7천만 원 초과 기준은 250만·275만·300만 원이에요. 전통시장·대중교통·문화체육은 <strong>추가 한도</strong>(7천만 원 이하 300만 원, 초과 200만 원)로 한 번 더 공제돼요. ‘자녀’는 기본공제 대상 직계비속을 말하고, 자녀 수에 따른 한도 상향은 2026년 1월 1일 이후 사용분부터 적용돼요.</p>
+
+    <h3>2) 황금비율 계산 3단계</h3>
+    <ol>
+      <li><strong>STEP 1. 25% 문턱(최저사용금액)을 채운다</strong> — 총급여의 25%까지는 공제 대상에서 빠져요. 예를 들어 총급여 4,000만 원이면 문턱은 1,000만 원, 6,000만 원이면 1,500만 원이에요. 문턱은 공제율이 낮은 순서(신용카드 → 체크카드·현금영수증 → 문화체육 → 전통시장·대중교통)로 채워지므로, 문턱을 신용카드로 채우면 뒤에 쓴 전통시장·대중교통 사용분은 문턱에 깎이지 않고 그대로 40%가 적용돼요.</li>
+      <li><strong>STEP 2. 문턱을 넘긴 금액에 공제율을 곱한다</strong> — 공제 가능액 = 신용카드×15% + 체크·현금×30% + 문화체육×30% + 전통시장×40% + 대중교통×40% − (문턱 × 적용 공제율).</li>
+      <li><strong>STEP 3. 기본 한도 → 추가 한도 순서로 적용한다</strong> — 공제 가능액이 기본 한도를 넘으면, 넘는 금액과 전통시장·대중교통·문화체육 공제액 합계 중 작은 금액을 추가 한도 안에서 더 공제해요. 최종 공제액은 ‘기본 한도 + 추가 한도’를 넘을 수 없고, 공제 가능액을 넘을 수도 없어요.</li>
+    </ol>
+
+    <h3>3) 실제 적용 예시 2건</h3>
+    <div class="example">
+      <p class="example-title">예시 ① 총급여 5,000만 원 · 자녀 2명 (기본 한도 400만 · 추가 한도 300만)</p>
+      <p><span class="ex-label">상황</span>신용카드 1,600만 원(대중교통 120만 원 포함), 체크카드 900만 원(전통시장 300만·문화체육 80만 원 포함), 현금영수증 200만 원.</p>
+      <p><span class="ex-label">입력값</span>총급여 5,000 / 자녀 2명 이상 / 신용카드 1,480 / 체크카드·현금영수증 720 / 전통시장 300 / 대중교통 120 / 문화비 80 — 화면의 <strong>예시 채우기</strong> 버튼과 같은 값이에요.</p>
+      <p><span class="ex-label">계산</span>신용 일반 (1,600−120)×15% = 222만 + 체크 일반 (900−300−80)×30% = 156만 + 현금 200×30% = 60만 + 전통시장 300×40% = 120만 + 대중교통 120×40% = 48만 + 문화체육 80×30% = 24만 = 630만 원. 문턱 1,250만 원이 신용카드 사용분으로 채워지므로 1,250만×15% = 187.5만 원을 차감 → 공제 가능액 442.5만 원. 기본 한도 400만 원 + 추가 공제 min(42.5만 원, 특화 192만 원, 300만 원) = <span class="ex-result">최종 442.5만 원</span>.</p>
+      <p><span class="ex-label">해석</span>같은 1,800만 원을 써도 문턱은 신용카드로, 그 이후는 체크카드·전통시장·대중교통으로 쓰면 공제액이 커져요. 공제액 100만 원은 소득세·지방소득세율(16.5% 기준)로 환산하면 세금 약 16만 5,000원에 해당해요.</p>
+    </div>
+    <div class="example">
+      <p class="example-title">예시 ② 총급여 8,000만 원 · 자녀 없음 (기본 한도 250만 · 추가 한도 200만)</p>
+      <p><span class="ex-label">상황</span>신용카드 2,500만 원(대중교통 150만 원 포함), 체크카드 1,100만 원(전통시장 300만 원 포함). 총급여가 7천만 원을 넘으므로 문화체육 30%는 적용되지 않아요.</p>
+      <p><span class="ex-label">입력값</span>총급여 8,000 / 자녀 없음 / 신용카드 2,350 / 체크카드·현금영수증 800 / 전통시장 300 / 대중교통 150 / 문화비 0</p>
+      <p><span class="ex-label">계산</span>신용 일반 (2,500−150)×15% = 352.5만 + 체크 일반 (1,100−300)×30% = 240만 + 전통시장 300×40% = 120만 + 대중교통 150×40% = 60만 = 772.5만 원. 문턱 2,000만×15% = 300만 원 차감 → 공제 가능액 472.5만 원. 기본 한도 250만 원 + 추가 공제 min(222.5만 원, 전통시장·대중교통 180만 원, 200만 원) = <span class="ex-result">최종 430만 원</span>.</p>
+      <p><span class="ex-label">해석</span>기본 한도를 채운 뒤에도 전통시장·대중교통 공제액이 남아 있으면 추가 한도 안에서 더 공제돼요. 추가 한도 200만 원 중 180만 원이 반영된 경우예요. 국세청이 공개한 사례(총급여 6,800만 원, 카드 등 4,300만 원 사용)에서도 자녀가 없으면 530만 원, 1명이면 580만 원, 2명 이상이면 630만 원이 공제돼 자녀 수에 따른 차이가 그대로 나타나요.</p>
+    </div>
+
+    <h3>4) 자주 틀리는 포인트 5가지</h3>
+    <ol>
+      <li><strong>문화체육 30%는 총급여 7천만 원 이하만</strong> — 7천만 원을 넘으면 도서·공연·영화관람료·수영장·체력단련장 사용액도 신용 15%·체크 30%로 계산돼요. 수영장·체력단련장은 시설이용료만 대상이고 강습비·회원권은 제외되며, 구분이 안 되는 금액은 50%만 시설이용료로 봐요.</li>
+      <li><strong>전통시장 ‘신용카드 15%’는 오해</strong> — 전통시장 사용분은 결제 수단과 무관하게 40%예요. 다만 전통시장 구역 안의 준대규모점포나 사업자 단위 과세 사업자는 제외되므로, 영수증에 ‘전통시장 사용분’이 빠져 있으면 영수증으로 증빙해 신청하세요.</li>
+      <li><strong>가족 사용분 합산 범위</strong> — 연간 소득금액 100만 원 이하(근로소득만 있으면 총급여 500만 원 이하)인 배우자·생계를 같이하는 직계존비속 사용분은 합산할 수 있지만, 형제자매 사용분은 합산되지 않아요. ‘자녀 수별 한도’의 자녀는 기본공제 대상 자녀를 기준으로 세요.</li>
+      <li><strong>공제에서 빠지는 사용액</strong> — 국외 사용분, 사업·법인 관련 비용, 자동차 구입비(중고차는 구입금액의 10%만 포함), 취득세 등이 부과되는 재산 구입비, 보험료·공과금·아파트 관리비·전기·가스·수도요금 등은 사용액에서 빠져요. 2026년 2월 27일 이후 지출분부터는 평생교육시설 학위과정 수업료·직업능력개발훈련 수강료도 제외돼요.</li>
+      <li><strong>사용 시점 기준</strong> — 2026년 1월 1일~12월 31일 실제 사용분만 2026년 귀속이에요. 결제 취소·부분 취소분은 반영해 계산하고, 연말에 한도를 채우지 못했는지 카드사 앱 사용액으로 확인하세요.</li>
+    </ol>
+
+    <h3>5) 자주 묻는 질문 (FAQ)</h3>
+    <div class="faq">
+      <details>
+        <summary>총급여 25%를 이미 신용카드로 다 채웠는데, 남은 연말 소비는 무엇으로 하는 게 유리한가요?</summary>
+        <p>체크카드나 현금영수증(30%)이 신용카드(15%)보다 공제율이 두 배예요. 대중교통·전통시장은 신용카드로 결제해도 40%가 적용되므로 결제 수단보다 사용처를 챙기는 것이 중요해요.</p>
+      </details>
+      <details>
+        <summary>배우자 카드 사용분을 합산하면 자녀 수별 한도도 함께 올라가나요?</summary>
+        <p>아니요. 사용액 합산과 한도는 별개예요. 배우자·직계존비속 사용분은 소득 요건을 충족하면 합산할 수 있지만, 자녀 수에 따른 기본 한도 상향은 기본공제 대상 자녀 수를 기준으로 정해져요.</p>
+      </details>
+      <details>
+        <summary>헬스장·수영장 결제 금액은 전액 문화체육 30% 공제되나요?</summary>
+        <p>시설이용료만 대상이에요. 강습비·회원권 등 시설 이용과 직접 관련 없는 비용은 제외되고, 시설이용료와 그 밖의 비용이 구분되지 않으면 전체 금액의 50%를 시설이용료로 계산해요. 또 문화체육 30%는 총급여 7천만 원 이하 근로자에게만 적용돼요.</p>
+      </details>
+      <details>
+        <summary>카드 사용액이 총급여의 25%를 넘지 못하면 소득공제가 전혀 없나요?</summary>
+        <p>네. 총급여의 25%(최저사용금액)를 넘는 부분부터만 공제돼요. 문턱을 넘지 못하면 예상 소득공제액은 0원이고, 화면의 ‘25% 문턱 달성’ 진행률과 ‘결제 수단별 추가 소비 효과’로 남은 금액을 확인할 수 있어요.</p>
+      </details>
+    </div>
+
+    <h3>6) 12월 31일 전 확인할 것 &amp; 2027년 1월 일정</h3>
+    <ul>
+      <li><strong>2026년 12월 31일까지</strong> — 남은 한도·문턱 통과 여부를 확인하고 체크카드·현금영수증·전통시장·대중교통으로 소비를 조정하세요(카드사 앱, 홈택스 1~9월 사용분 조회).</li>
+      <li><strong>2027년 1월 14일(목)까지</strong> — 회사가 연말정산 간소화 자료 일괄제공 근로자 명단을 등록해요(홈택스 회사용).</li>
+      <li><strong>2027년 1월 15일(금)</strong> — 2026년 귀속 연말정산 간소화 서비스 개통(신용카드 등 사용액 포함 46종 자료 조회).</li>
+      <li><strong>2027년 1월 19일(화)까지</strong> — 근로자(부양가족 포함) 일괄제공 동의. 이어 <strong>1월 20~22일</strong> 국세청이 회사에 공제자료를 제공하고 회사에 소득·세액공제 신고서를 제출해요.</li>
+    </ul>
+  </article>
+
+  <!-- ================= 함께 쓰면 좋은 계산기 ================= -->
+  <section class="ln-related" aria-labelledby="related-title">
+    <div class="ln-related-head">
+      <h2 id="related-title">함께 쓰면 좋은 계산기</h2>
+      <a href="/tools/">전체 계산기 허브 →</a>
+    </div>
+    <div class="ln-related-grid">
+      <article class="ln-tool-card">
+        <span class="ln-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span>
+        <h3>2026 연말정산 절세 막차 환급 계산기</h3>
+        <p>혼인세액공제·월세액·연금저축·IRP·고향사랑기부금 세액공제와 12월 31일 전 마감 체크리스트를 한 번에 확인해요.</p>
+        <p class="ln-target"><b>이런 분께</b> 12월 31일 전 절세 항목을 점검해야 하는 직장인</p>
+        <div class="ln-tool-links">
+          <a href="/tools/year-end-tax/">계산기 열기 →</a>
+          <a href="https://lolll.tistory.com/79" target="_blank" rel="noopener noreferrer">관련 글 /79</a>
+        </div>
+      </article>
+      <article class="ln-tool-card">
+        <span class="ln-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13c0-4 3-7 7-7 0 4-3 7-7 7z"/><path d="M12 13c0-3-2.5-5.5-5.5-5.5 0 3 2.5 5.5 5.5 5.5z"/><path d="M7 21h10"/></svg></span>
+        <h3>2027 청년 지원금·적금 자격 체크</h3>
+        <p>나이·거주지·상태만 고르면 청년미래적금·청년문화패스·청년기회자금 등 2027년 청년 지원 정책을 즉시 매칭해요.</p>
+        <p class="ln-target"><b>이런 분께</b> 만 19~34세 청년·취준생·사회초년생</p>
+        <div class="ln-tool-links">
+          <a href="/tools/youth-support/">계산기 열기 →</a>
+          <a href="https://lolll.tistory.com/80" target="_blank" rel="noopener noreferrer">관련 글 /80</a>
+        </div>
+      </article>
+      <article class="ln-tool-card">
+        <span class="ln-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12z"/></svg></span>
+        <h3>겨울철 에너지 캐시백 절약 시뮬레이터</h3>
+        <p>전기·도시가스 사용량과 절감률을 넣으면 한전 에너지캐시백·도시가스 절약 캐시백과 연간 절약액을 계산해요.</p>
+        <p class="ln-target"><b>이런 분께</b> 겨울 난방비·전기요금을 줄이려는 가정</p>
+        <div class="ln-tool-links">
+          <a href="/tools/energy-cashback/">계산기 열기 →</a>
+          <a href="https://lolll.tistory.com/81" target="_blank" rel="noopener noreferrer">관련 글 /81</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <!-- ================= 푸터 ================= -->
   <footer class="footer">
     <a class="cta" href="https://lolll.tistory.com/82" target="_blank" rel="noopener noreferrer">자세한 조건·표 보기 → 생활정보 노트 (/82)</a>
@@ -626,6 +871,11 @@
       </ul>
     </div>
     <p class="foot-note">이 계산기는 국세청 안내와 조세특례제한법 제126조의2를 바탕으로 한 참고용 도구입니다. 적용기한은 2028년 12월 31일까지이며, 개인별 공제액은 카드 사용 내역·부양가족 요건에 따라 달라집니다. 실제 환급액은 홈택스·연말정산 간소화에서 확인하세요.</p>
+    <div class="ln-trust">
+      <p><strong>개인정보 안내</strong> · 입력하신 금액은 기기 브라우저 안에서만 계산되며, 외부 서버로 전송·저장되지 않습니다.</p>
+      <p><strong>면책 안내</strong> · 기준일 2026년 12월(2026. 12. 25.). 참고용 추정치이며 실제 지급·환급액은 공식 기관에서 확인하세요.</p>
+      <p class="ln-ops"><a href="https://lolll.tistory.com/pages/about" target="_blank" rel="noopener noreferrer">소개</a> · <a href="https://lolll.tistory.com/pages/contact" target="_blank" rel="noopener noreferrer">문의/오류제보</a> · <a href="https://lolll.tistory.com/pages/privacy" target="_blank" rel="noopener noreferrer">개인정보처리방침</a></p>
+    </div>
   </footer>
 </div>
 
