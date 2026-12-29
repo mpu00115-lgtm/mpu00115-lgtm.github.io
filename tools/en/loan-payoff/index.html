@@ -727,7 +727,8 @@ table.data td .sub{display:block;font-size:11.5px;color:var(--muted);font-weight
     } else if (r === 0) {
       sub = 'At 0% interest there is no interest to save, but you would still finish <strong>' + monthsSaved + ' months</strong> sooner.';
     } else {
-      sub = 'Paid off in <strong>' + fmtMonths(payoffMonths) + '</strong> (' + payoffMonths + ' payments) — ' + monthsSaved + ' months (' + fmtMonths(monthsSaved) + ') sooner than the ' + fmtMonths(n) + ' term.';
+      var savedText = monthsSaved >= 12 ? (monthsSaved + ' months (' + fmtMonths(monthsSaved) + ')') : (monthsSaved + ' months');
+      sub = 'Paid off in <strong>' + fmtMonths(payoffMonths) + '</strong> (' + payoffMonths + ' payments) — ' + savedText + ' sooner than the ' + fmtMonths(n) + ' term.';
     }
     savedSub.innerHTML = sub;
 
