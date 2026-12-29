@@ -14,7 +14,7 @@
   f.style.width=w+'px';
   f.style.height=(h||900)+'px';
   if(s!==1){ box.style.height='10px'; f.style.transform='scale('+s+')'; f.style.transformOrigin='top left'; }
-  f.src='/planner/';
+  f.src='/planner/'+(q.get('v')?('?v='+q.get('v')):'');
   f.addEventListener('load',function(){
     var H=(h||900);
     if(!h){ try{ H=f.contentDocument.documentElement.scrollHeight; }catch(e){} f.style.height=H+'px'; }
