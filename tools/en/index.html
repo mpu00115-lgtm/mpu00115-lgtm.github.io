@@ -193,10 +193,10 @@ button,input,select{font:inherit;color:inherit}
 :root[data-theme="dark"] .theme-toggle .icon-sun{display:block}
 :root[data-theme="dark"] .theme-toggle .icon-moon{display:none}
 @media (max-width:860px){
-  .header-inner{padding:8px 14px;gap:6px 10px}
+  .header-inner{padding:8px 14px;gap:6px 10px;flex-wrap:wrap}
   .site-nav{order:3;width:100%;margin-left:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:1px}
   .site-nav::-webkit-scrollbar{display:none}
-  .site-nav a{flex:none}
+  .site-nav a{flex:none;min-height:34px;padding:0 10px}
   .theme-toggle{margin-left:auto}
 }
 
@@ -221,7 +221,10 @@ button,input,select{font:inherit;color:inherit}
 .hero-stats strong{display:block;font-family:var(--serif);font-size:22px;font-weight:600;color:var(--heading);line-height:1.2}
 @media (max-width:640px){
   .hero{padding-top:12px}
-  .hero-stats li{padding:10px 14px 10px 0;margin-right:14px}
+  .hero-stats{display:grid;grid-template-columns:1fr 1fr}
+  .hero-stats li{margin:0;padding:10px 12px 10px 0;border-right:0;border-bottom:1px solid var(--line)}
+  .hero-stats li:nth-child(even){padding-left:12px;border-left:1px solid var(--line)}
+  .hero-stats li:nth-last-child(-n+2){border-bottom:0}
   .hero-stats strong{font-size:19px}
 }
 
